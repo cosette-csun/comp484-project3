@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!--Allows the website to adjust to different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Typing Studio</title>
+
+    <!-- Defer allows the HTML to load before JavaScript runs -->
+    <script src="script.js" defer></script>
+
+    <!-- Google Fonts for the website typography -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+
+    <!-- Connect the CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website header -->
+    <header class="masthead">
+        <p class="eyebrow">THE TYPING STUDIO</p>
+        <h1>Find your flow.</h1>
+        <p>A little progress with every keystroke.</p>
+    </header>
+
+    <main class="main">
+
+        <!-- Instructions explaining how the typing test works -->
+        <article class="intro">
+            <p>
+                Test your typing speed and accuracy by copying
+                the passage below exactly. The timer begins
+                when you start typing and stops when you
+                successfully complete the passage.
+            </p>
+        </article>
+
+        <!-- Main typing test section -->
+        <section class="test-area">
+
+            <!-- Displays the user's live performance statistics -->
+            <div class="stats">
+
+                <!-- Timer: minutes, seconds, and hundredths -->
+                <div class="stat-card" id="clock">
+                    <span class="stat-label">Time</span>
+                    <div class="timer">00:00:00</div>
+                </div>
+
+                <!-- Words per minute -->
+                <div class="stat-card">
+                    <span class="stat-label">WPM</span>
+                    <div id="wpm">0</div>
+                </div>
+
+                <!-- Total typing errors -->
+                <div class="stat-card">
+                    <span class="stat-label">Errors</span>
+                    <div id="errors">0</div>
+                </div>
+
+            </div>
+
+            <!-- Ghost Typer competition -->
+            <section class="ghost-section">
+
+                <h2>Ghost Typer</h2>
+
+                <p>Challenge yourself to beat the target typing speed.</p>
+
+                <!-- Allows the user to select a difficulty level -->
+                <label for="ghost-speed">Target speed:</label>
+
+                <select id="ghost-speed">
+                    <option value="20">20 WPM - Beginner</option>
+                    <option value="40" selected>40 WPM - Intermediate</option>
+                    <option value="60">60 WPM - Advanced</option>
+                    <option value="80">80 WPM - Expert</option>
+                </select>
+
+                <!-- Progress bar for the user's typing -->
+                <p>Your progress</p>
+
+                <div class="progress-track">
+                    <div id="player-progress"></div>
+                </div>
+
+                <!-- Progress bar for the computer's target pace -->
+                <p>Ghost progress</p>
+
+                <div class="progress-track">
+                    <div id="ghost-progress"></div>
+                </div>
+
+                <!-- Displays who is winning the race -->
+                <p id="ghost-status">Ready to race?</p>
+
+            </section>
+
+            <!-- Original text that the user must copy -->
+            <h2 class="section-label">Your passage</h2>
+
+            <div id="origin-text">
+                <p>The text to test.</p>
+            </div>
+
+            <!-- Textarea where the user enters the passage -->
+            <label for="test-area" class="section-label">
+                Your typing
+            </label>
+
+            <!-- The border changes depending on typing accuracy -->
+            <div class="test-wrapper">
+
+                <textarea
+                    id="test-area"
+                    name="textarea"
+                    rows="6"
+                    placeholder="Start typing here..."
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                ></textarea>
+
+            </div>
+
+            <!-- Status message and reset button -->
+            <div class="meta">
+
+                <p id="status" aria-live="polite">
+                    Ready when you are.
+                </p>
+
+                <button id="reset" type="button">
+                    Start Over &#8635;
+                </button>
+
+            </div>
+
+            <!-- Mistake Map displays frequently missed letters -->
+            <section class="mistake-map">
+
+                <h2>Mistake Map</h2>
+
+                <p class="section-label">
+                    Your most frequently missed letters
+                </p>
+
+                <!-- JavaScript creates the chart inside this div -->
+                <div id="mistake-chart">
+                    <p>No mistakes yet!</p>
+                </div>
+
+            </section>
+
+            <!-- Leaderboard displays the three fastest scores -->
+            <section class="leaderboard">
+
+                <h2>Personal bests</h2>
+
+                <p class="section-label">
+                    Top three fastest scores
+                </p>
+
+                <!-- Scores are loaded from localStorage -->
+                <ol id="high-scores">
+                    <li>No scores yet. Complete a test!</li>
+                </ol>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Website footer -->
+    <footer>
+        <p>Designed by Cosette Espino | COMP 484</p>
+    </footer>
+
+</body>
+
+</html>

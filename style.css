@@ -1,0 +1,511 @@
+/*Typography*/
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: 'Source Sans Pro', 'Helvetica', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    clear: both;
+}
+
+p {
+    margin-bottom: 1.5em;
+}
+
+b,
+strong {
+    font-weight: bold;
+}
+
+dfn,
+cite,
+em,
+i {
+    font-style: italic;
+}
+
+blockquote {
+    margin: 0 1.5em;
+}
+
+address {
+    margin: 0 0 1.5em;
+}
+
+pre {
+    background: #eee;
+    font-family: "Courier 10 Pitch", Courier, monospace;
+    font-size: 15px;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 1.6em;
+    max-width: 100%;
+    overflow: auto;
+    padding: 1.6em;
+}
+
+code,
+kbd,
+tt,
+var {
+    font: 15px Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
+}
+
+abbr,
+acronym {
+    border-bottom: 1px dotted #666;
+    cursor: help;
+}
+
+mark,
+ins {
+    background: #fff9c0;
+    text-decoration: none;
+}
+
+sup,
+sub {
+    font-size: 75%;
+    height: 0;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sup {
+    bottom: 1ex;
+}
+
+sub {
+    top: .5ex;
+}
+
+small {
+    font-size: 75%;
+}
+
+big {
+    font-size: 125%;
+}
+
+
+/*Layout*/
+
+/* Set the background and main text color. */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFF7FA;
+    color: #874C62;
+}
+
+/* Main website header. */
+.masthead {
+    padding: 1em 2em;
+    background-color: #874C62;
+    color: white;
+}
+
+.masthead h1 {
+    text-align: center;
+}
+
+/* Instructions displayed underneath the header. */
+.intro {
+    padding: 2em 2em;
+    color: #874C62;
+    background: #F1DCE4;
+}
+
+/* Center the main content and limit its width. */
+.intro p,
+.test-area {
+    margin: 0 auto;
+    max-width: 550px;
+}
+
+.test-area {
+    margin-bottom: 4em;
+    padding: 0 2em;
+}
+
+/* Default grey border before the user begins typing. JavaScript changes this border based on accuracy. */
+.test-wrapper {
+    border: 10px solid grey;
+    border-radius: 10px;
+}
+
+/* Background of the passage that the user must copy. */
+#origin-text {
+    margin: 1em 0;
+    padding: 1em 1em 0;
+    background-color: #F1DCE4;
+}
+
+#origin-text p {
+    margin: 0;
+    padding-bottom: 1em;
+}
+
+/* Flexbox allows the textarea to fill its container. */
+.test-wrapper {
+    display: flex;
+}
+
+.test-wrapper textarea {
+    flex: 1;
+}
+
+/* Positions the status message and reset button. */
+.meta {
+    margin-top: 1em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Makes the timer large and easy to read. */
+.timer {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+/* Default appearance of the Start Over button. */
+#reset {
+    padding: .5em 1em;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #874C62;
+    background: white;
+    border: 10px solid #874C62;
+}
+
+/* Changes the button colors when the mouse hovers over it. */
+#reset:hover {
+    color: white;
+    background-color: #874C62;
+}
+
+
+/*Additional Header Styling*/
+
+.masthead p {
+    text-align: center;
+    margin: 0;
+    color: #F1DCE4;
+}
+
+/* Small uppercase branding above the main heading. */
+.eyebrow {
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+.masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Consistent labels for different sections of the app. */
+.section-label {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/*Performance Metrics - Displays the timer, WPM, and error counter.*/
+
+/* Arrange the three statistics next to each other. */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Individual card for each performance statistic. */
+.stat-card {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    border: 2px solid #F1DCE4;
+    border-radius: 10px;
+    padding: 15px 5px;
+    text-align: center;
+}
+
+/* Small labels above the statistic values. */
+.stat-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #79656E;
+    text-transform: uppercase;
+}
+
+/* Keep all three statistic values the same size. */
+.stats .timer,
+#wpm,
+#errors {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Prevents the timer digits from shifting as they change. */
+.timer {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/*Additional Typing Area Styling - Improves the appearance and usability of the text area.*/
+
+.test-wrapper textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 3px;
+    color: #874C62;
+    resize: vertical;
+}
+
+/* Makes the feedback border change colors smoothly. */
+.test-wrapper {
+    transition: border-color 0.2s;
+}
+
+/* Adds a pink outline when the typing area is selected. */
+.test-wrapper:focus-within {
+    box-shadow: 0 0 0 2px #B87D91;
+}
+
+/* Styling for the typing feedback messages. */
+#status {
+    font-size: 14px;
+    color: #79656E;
+}
+
+#reset {
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+
+/*Ghost Typer - Displays the target speed and live competition progress.*/
+
+/* Main container for the Ghost Typer feature. */
+.ghost-section {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid #F1DCE4;
+    border-radius: 10px;
+}
+
+.ghost-section h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.ghost-section p {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Dropdown menu used to select the ghost's typing speed. */
+#ghost-speed {
+    max-width: 100%;
+    padding: 5px;
+    color: #874C62;
+    background-color: #FFF7FA;
+    border: 1px solid #B87D91;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Light pink background for both progress bars. */
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background-color: #F1DCE4;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Dark pink bar represents the user's progress. JavaScript updates the width as the user types. */
+#player-progress {
+    width: 0%;
+    height: 100%;
+    background-color: #874C62;
+    border-radius: 10px;
+    transition: width 0.1s;
+}
+
+/* Dusty pink bar represents the ghost's progress. JavaScript updates the width based on elapsed time. */
+#ghost-progress {
+    width: 0%;
+    height: 100%;
+    background-color: #B87D91;
+    border-radius: 10px;
+    transition: width 0.1s;
+}
+
+/* Message that tells the user who is winning the race. */
+#ghost-status {
+    color: #874C62;
+    font-weight: bold;
+}
+
+
+/*Mistake Map - Visualizes the five most frequently missed letters.*/
+
+/* Main container for the mistake chart. */
+.mistake-map {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid #F1DCE4;
+    border-radius: 10px;
+}
+
+.mistake-map h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Each row contains a letter, a chart bar, and a count. */
+.mistake-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+/* Styling for the letter and mistake count labels. */
+.mistake-row span {
+    min-width: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Background track for each horizontal chart bar. */
+.mistake-track {
+    flex: 1;
+    height: 18px;
+    background-color: #FFF7FA;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Colored bar showing the frequency of each mistake. JavaScript calculates the width of each bar. */
+.mistake-bar {
+    height: 100%;
+    background-color: #B87D91;
+    border-radius: 5px;
+    transition: width 0.2s;
+}
+
+/* Message displayed when there are no mistakes. */
+#mistake-chart p {
+    color: #79656E;
+    font-size: 14px;
+}
+
+
+/*High Scores - Displays the three fastest completed typing tests.*/
+
+.leaderboard {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid #F1DCE4;
+    border-radius: 10px;
+}
+
+.leaderboard h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Indent the numbered leaderboard list. */
+#high-scores {
+    padding-left: 25px;
+}
+
+/* Separate each score with a light pink line. */
+#high-scores li {
+    padding: 10px 0;
+    border-bottom: 1px solid #F1DCE4;
+}
+
+/* Remove the unnecessary border after the final score. */
+#high-scores li:last-child {
+    border-bottom: none;
+}
+
+
+/*Footer*/
+
+footer {
+    padding: 20px;
+    background-color: #874C62;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/*Responsive Design*/
+
+@media screen and (max-width: 600px) {
+
+    /* Reduce the horizontal spacing on smaller screens. */
+    .test-area {
+        padding: 0 1em;
+    }
+
+    /* Reduce the statistic sizes to fit smaller screens. */
+    .stats .timer,
+    #wpm,
+    #errors {
+        font-size: 1.1em;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    /* Stack the status message and reset button vertically. */
+    .meta {
+        flex-direction: column;
+    }
+
+    /* Make the reset button fill the available width. */
+    #reset {
+        width: 100%;
+    }
+
+    /* Reduce the padding inside the additional feature cards. */
+    .ghost-section,
+    .mistake-map,
+    .leaderboard {
+        padding: 15px;
+    }
+}
